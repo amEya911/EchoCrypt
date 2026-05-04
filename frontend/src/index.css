@@ -1,0 +1,133 @@
+/* ============================================================
+   EchoCrypt — Design System & Global Styles
+   Cryptographic Terminal Aesthetic
+   ============================================================ */
+
+/* --- Design Tokens --- */
+:root {
+  --bg-primary: #080b10;
+  --bg-surface: #0d1117;
+  --bg-input: #111820;
+  --accent-green: #00ff88;
+  --accent-green-dim: #4a9060;
+  --accent-green-glow: #00ff8820;
+  --accent-green-subtle: #00ff8810;
+  --border-color: #1a2a1a;
+  --error-amber: #ffaa00;
+  --text-primary: #c0d0c0;
+  --text-dim: #4a6050;
+  --font-mono: 'Share Tech Mono', 'Courier New', monospace;
+}
+
+/* --- Global Reset --- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-mono);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+  position: relative;
+}
+
+/* --- Scanline Overlay --- */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+}
+
+/* --- Root Container --- */
+#root {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* --- Blinking Cursor Animation --- */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* --- Loading Pulse Animation --- */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* --- Scrollbar Styling --- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-green-dim);
+}
+
+/* --- Selection --- */
+::selection {
+  background: var(--accent-green);
+  color: var(--bg-primary);
+}
+
+/* --- Textarea & Input Base --- */
+textarea,
+input[type="text"],
+input[type="password"] {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  background: var(--bg-input);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  padding: 10px 12px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s;
+  border-radius: 0;
+  -webkit-appearance: none;
+}
+
+textarea:focus,
+input[type="text"]:focus,
+input[type="password"]:focus {
+  border-color: var(--accent-green-dim);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
